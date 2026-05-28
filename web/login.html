@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in · Onboarding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="logo" href="/login">
+          <span class="logo-mark">O</span>
+          <span class="logo-text">Onboarding</span>
+        </a>
+        <nav class="header-nav">
+          <a href="/login" class="active" data-auth-link>Log in</a>
+          <a href="/signup" data-auth-link>Sign up</a>
+        </nav>
+      </header>
+
+      <div class="auth-layout">
+        <aside class="hero-panel">
+          <div class="hero-content">
+            <span class="hero-badge">Web access</span>
+            <h1>Welcome back</h1>
+            <p>Sign in to manage your account, roles, and permissions from your browser.</p>
+            <ul class="hero-list">
+              <li>Secure JWT session</li>
+              <li>Role-based access control</li>
+              <li>Built for desktop workflows</li>
+            </ul>
+          </div>
+        </aside>
+
+        <main class="form-panel">
+          <div class="form-panel-inner">
+            <h2>Log in</h2>
+            <p class="form-subtitle">Use your email and password to continue.</p>
+
+            <div id="alert" class="alert" role="alert"></div>
+
+            <form id="login-form">
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@company.com" required autocomplete="email" />
+              </div>
+              <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="Your password" required autocomplete="current-password" />
+              </div>
+              <button class="btn btn-primary" type="submit">Log in</button>
+            </form>
+
+            <p class="form-footer">
+              New here? <a href="/signup" data-auth-link>Create an account</a>
+            </p>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/login.js"></script>
+  </body>
+</html>

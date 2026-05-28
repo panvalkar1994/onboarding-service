@@ -1,0 +1,31 @@
+server:
+  port: "8080"
+
+database:
+  url: "postgres://postgres:postgres@localhost:5432/onboarding?sslmode=disable"
+
+redis:
+  url: "redis://localhost:6379/0"
+
+jwt:
+  secret: "change-me-in-production"
+  expiry_hours: 24
+
+environment: "development"
+
+migrations:
+  path: "file://migrations"
+
+admin:
+  email: ""
+  username: "admin"
+  password: ""
+  name: "System Admin"
+
+# Hosts permitted for ?redirect_uri=... (other apps send users here to log in)
+auth:
+  allowed_redirect_hosts:
+    - localhost
+    - 127.0.0.1
+    # add hosts for apps that use this service as login UI (any port on localhost is ok)
+

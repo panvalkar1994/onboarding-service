@@ -1,0 +1,44 @@
+# Binaries
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Go coverage and profiling
+*.out
+coverage.*
+*.prof
+*.pprof
+
+# Local Go caches (project-scoped)
+.gocache/
+.gomodcache/
+
+# Dependency directories (if vendored locally)
+vendor/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and temp
+*.log
+.tmp/
+tmp/

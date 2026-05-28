@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your profile · Onboarding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="logo" href="/profile">
+          <span class="logo-mark">O</span>
+          <span class="logo-text">Onboarding</span>
+        </a>
+        <nav class="header-nav">
+          <button id="logout-btn" class="btn btn-ghost" type="button">Log out</button>
+        </nav>
+      </header>
+
+      <main class="dashboard-layout">
+        <div class="dashboard-header">
+          <div>
+            <h1 id="profile-name">—</h1>
+            <p class="meta" id="profile-meta">—</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="card">
+            <h3>Roles</h3>
+            <div id="roles-list" class="chip-list"></div>
+          </section>
+          <section class="card">
+            <h3>Permissions</h3>
+            <div id="perms-list" class="chip-list"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/profile.js"></script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign up · Onboarding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="logo" href="/login">
+          <span class="logo-mark">O</span>
+          <span class="logo-text">Onboarding</span>
+        </a>
+        <nav class="header-nav">
+          <a href="/login" data-auth-link>Log in</a>
+          <a href="/signup" class="active" data-auth-link>Sign up</a>
+        </nav>
+      </header>
+
+      <div class="auth-layout">
+        <aside class="hero-panel">
+          <div class="hero-content">
+            <span class="hero-badge">Get started</span>
+            <h1>Create your account</h1>
+            <p>Register once and use the same login across your web apps and admin tools.</p>
+            <ul class="hero-list">
+              <li>Bcrypt-secured passwords</li>
+              <li>Instant access after signup</li>
+              <li>Default user role assigned</li>
+            </ul>
+          </div>
+        </aside>
+
+        <main class="form-panel">
+          <div class="form-panel-inner">
+            <h2>Sign up</h2>
+            <p class="form-subtitle">Fill in your details to get started.</p>
+
+            <div id="alert" class="alert" role="alert"></div>
+
+            <form id="signup-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="name">Full name</label>
+                  <input id="name" name="name" type="text" placeholder="Ada Lovelace" required autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label for="username">Username</label>
+                  <input id="username" name="username" type="text" placeholder="adalovelace" required autocomplete="username" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@company.com" required autocomplete="email" />
+              </div>
+              <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password" />
+              </div>
+              <button class="btn btn-primary" type="submit">Create account</button>
+            </form>
+
+            <p class="form-footer">
+              Already have an account? <a href="/login" data-auth-link>Log in</a>
+            </p>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/signup.js"></script>
+  </body>
+</html>
