@@ -3,11 +3,13 @@ package cmd
 import (
 	"errors"
 	"fmt"
+	"log/slog"
 	"os"
 
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 	"onboarding-service/internal/config"
+	"onboarding-service/internal/logging"
 )
 
 var cfgFile string
@@ -48,7 +50,15 @@ func initConfig() {
 		if !errors.As(err, &notFound) {
 			cobra.CheckErr(err)
 		}
-	} else {
-		fmt.Fprintln(os.Stderr, "Using config file:", viper.ConfigFileUsed())
+	}
+
+	logging.Setup(
+		viper.GetString("log.level"),
+		viper.GetString("log.format"),
+		viper.GetString("environment"),
+	)
+
+	if viper.ConfigFileUsed() != "" {
+		slog.Info("config loaded", "file", viper.ConfigFileUsed())
 	}
 }

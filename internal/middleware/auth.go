@@ -6,6 +6,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"onboarding-service/internal/dto"
+	"onboarding-service/internal/logging"
 	"onboarding-service/internal/service"
 )
 
@@ -24,12 +25,14 @@ func (m *AuthMiddleware) RequireAuth() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		token := extractBearerToken(c.GetHeader("Authorization"))
 		if token == "" {
+			logging.FromGin(c).Debug("auth rejected", "reason", "missing_bearer_token")
 			c.AbortWithStatusJSON(http.StatusUnauthorized, dto.ErrorResponse{Error: "missing or invalid authorization header"})
 			return
 		}
 
 		claims, err := m.authService.ValidateToken(c.Request.Context(), token)
 		if err != nil {
+			logging.FromGin(c).Debug("auth rejected", "reason", "invalid_token", "error", err)
 			c.AbortWithStatusJSON(http.StatusUnauthorized, dto.ErrorResponse{Error: "invalid or expired token"})
 			return
 		}
@@ -47,12 +50,24 @@ func (m *AuthMiddleware) RequirePermission(entity, action string) gin.HandlerFun
 			return
 		}
 
-		allowed, err := m.adminService.HasPermission(c.Request.Context(), userID.(int64), entity, action)
+		uid := userID.(int64)
+		allowed, err := m.adminService.HasPermission(c.Request.Context(), uid, entity, action)
 		if err != nil {
+			logging.FromGin(c).Error("permission check failed",
+				"user_id", uid,
+				"entity", entity,
+				"action", action,
+				"error", err,
+			)
 			c.AbortWithStatusJSON(http.StatusInternalServerError, dto.ErrorResponse{Error: "failed to check permissions"})
 			return
 		}
 		if !allowed {
+			logging.FromGin(c).Warn("permission denied",
+				"user_id", uid,
+				"entity", entity,
+				"action", action,
+			)
 			c.AbortWithStatusJSON(http.StatusForbidden, dto.ErrorResponse{Error: "insufficient permissions"})
 			return
 		}

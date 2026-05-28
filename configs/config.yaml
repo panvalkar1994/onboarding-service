@@ -13,6 +13,10 @@ jwt:
 
 environment: "development"
 
+log:
+  level: "info"   # debug, info, warn, error
+  format: ""      # json, text (empty: json in production, text otherwise)
+
 migrations:
   path: "file://migrations"
 

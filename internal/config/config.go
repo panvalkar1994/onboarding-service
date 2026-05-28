@@ -14,6 +14,8 @@ type Config struct {
 	JWTSecret      string
 	JWTExpiry      time.Duration
 	Environment    string
+	LogLevel       string
+	LogFormat      string
 	MigrationsPath string
 	AdminEmail            string
 	AdminUsername         string
@@ -29,6 +31,8 @@ func SetDefaults() {
 	viper.SetDefault("jwt.secret", "change-me-in-production")
 	viper.SetDefault("jwt.expiry_hours", 24)
 	viper.SetDefault("environment", "development")
+	viper.SetDefault("log.level", "info")
+	viper.SetDefault("log.format", "")
 	viper.SetDefault("migrations.path", "file://migrations")
 	viper.SetDefault("admin.username", "admin")
 	viper.SetDefault("admin.name", "System Admin")
@@ -48,6 +52,8 @@ func Load() *Config {
 		JWTSecret:      viper.GetString("jwt.secret"),
 		JWTExpiry:      time.Duration(jwtExpiryHours) * time.Hour,
 		Environment:    viper.GetString("environment"),
+		LogLevel:       viper.GetString("log.level"),
+		LogFormat:      viper.GetString("log.format"),
 		MigrationsPath: viper.GetString("migrations.path"),
 		AdminEmail:           viper.GetString("admin.email"),
 		AdminUsername:        viper.GetString("admin.username"),

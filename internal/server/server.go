@@ -3,7 +3,7 @@ package server
 import (
 	"context"
 	"fmt"
-	"log"
+	"log/slog"
 	"net/http"
 	"os"
 	"os/signal"
@@ -15,6 +15,7 @@ import (
 	"onboarding-service/internal/config"
 	"onboarding-service/internal/database"
 	"onboarding-service/internal/handler"
+	"onboarding-service/internal/logging"
 	"onboarding-service/internal/middleware"
 	"onboarding-service/internal/repository"
 	"onboarding-service/internal/routes"
@@ -22,10 +23,14 @@ import (
 )
 
 func Run(ctx context.Context, cfg *config.Config, autoMigrate bool) error {
+	log := slog.Default().With("component", "server")
+
 	if autoMigrate {
+		log.Info("running database migrations")
 		if err := database.MigrateUp(cfg.DatabaseURL, cfg.MigrationsPath); err != nil {
 			return fmt.Errorf("run migrations: %w", err)
 		}
+		log.Info("database migrations complete")
 	}
 
 	pool, err := database.NewPostgresPool(ctx, cfg.DatabaseURL)
@@ -40,11 +45,11 @@ func Run(ctx context.Context, cfg *config.Config, autoMigrate bool) error {
 	}
 
 	defer func() {
-		log.Println("closing redis connection")
+		log.Info("closing redis connection")
 		if err := redisClient.Close(); err != nil {
-			log.Printf("redis close error: %v", err)
+			log.Error("redis close failed", "error", err)
 		}
-		log.Println("closing postgres pool")
+		log.Info("closing postgres pool")
 		pool.Close()
 	}()
 
@@ -72,7 +77,8 @@ func Run(ctx context.Context, cfg *config.Config, autoMigrate bool) error {
 		gin.SetMode(gin.ReleaseMode)
 	}
 
-	r := gin.Default()
+	r := gin.New()
+	r.Use(logging.GinMiddleware(), logging.GinRecovery())
 	routes.Register(r, pool, redisClient, authHandler, profileHandler, adminHandler, authMW)
 
 	srv := &http.Server{
@@ -81,15 +87,16 @@ func Run(ctx context.Context, cfg *config.Config, autoMigrate bool) error {
 	}
 
 	go func() {
-		log.Printf("server listening on :%s", cfg.ServerPort)
+		log.Info("server listening", "addr", ":"+cfg.ServerPort, "environment", cfg.Environment)
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-			log.Printf("server error: %v", err)
+			log.Error("server listen failed", "error", err)
 		}
 	}()
 
 	stop := make(chan os.Signal, 1)
 	signal.Notify(stop, syscall.SIGINT, syscall.SIGTERM)
-	<-stop
+	sig := <-stop
+	log.Info("shutdown signal received", "signal", sig.String())
 
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
@@ -98,7 +105,7 @@ func Run(ctx context.Context, cfg *config.Config, autoMigrate bool) error {
 		return fmt.Errorf("shutdown: %w", err)
 	}
 
-	log.Println("server stopped")
+	log.Info("server stopped")
 	return nil
 }
 

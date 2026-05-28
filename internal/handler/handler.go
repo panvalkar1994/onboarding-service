@@ -8,6 +8,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"onboarding-service/internal/authredirect"
 	"onboarding-service/internal/dto"
+	"onboarding-service/internal/logging"
 	"onboarding-service/internal/middleware"
 	"onboarding-service/internal/repository"
 	"onboarding-service/internal/service"
@@ -38,6 +39,7 @@ func (h *AuthHandler) Signup(c *gin.Context) {
 			c.JSON(http.StatusBadRequest, dto.ErrorResponse{Error: "redirect_uri is not allowed"})
 			return
 		}
+		logging.LogHandlerError(c, "signup failed", err, "email", req.Email)
 		c.JSON(http.StatusInternalServerError, dto.ErrorResponse{Error: "failed to create user"})
 		return
 	}
@@ -62,6 +64,7 @@ func (h *AuthHandler) Login(c *gin.Context) {
 			c.JSON(http.StatusBadRequest, dto.ErrorResponse{Error: "redirect_uri is not allowed"})
 			return
 		}
+		logging.LogHandlerError(c, "login failed", err, "email", req.Email)
 		c.JSON(http.StatusInternalServerError, dto.ErrorResponse{Error: "failed to login"})
 		return
 	}
@@ -111,6 +114,7 @@ func (h *ProfileHandler) GetRoleProfile(c *gin.Context) {
 			c.JSON(http.StatusNotFound, dto.ErrorResponse{Error: "user not found"})
 			return
 		}
+		logging.LogHandlerError(c, "get profile failed", err, "user_id", userID)
 		c.JSON(http.StatusInternalServerError, dto.ErrorResponse{Error: "failed to fetch profile"})
 		return
 	}
@@ -129,6 +133,7 @@ func NewAdminHandler(adminService *service.AdminService) *AdminHandler {
 func (h *AdminHandler) ListUsers(c *gin.Context) {
 	users, err := h.adminService.ListUsers(c.Request.Context())
 	if err != nil {
+		logging.LogHandlerError(c, "list users failed", err)
 		c.JSON(http.StatusInternalServerError, dto.ErrorResponse{Error: "failed to list users"})
 		return
 	}
@@ -148,6 +153,7 @@ func (h *AdminHandler) GetUser(c *gin.Context) {
 			c.JSON(http.StatusNotFound, dto.ErrorResponse{Error: "user not found"})
 			return
 		}
+		logging.LogHandlerError(c, "get user failed", err, "user_id", userID)
 		c.JSON(http.StatusInternalServerError, dto.ErrorResponse{Error: "failed to fetch user"})
 		return
 	}
@@ -177,6 +183,7 @@ func (h *AdminHandler) AssignRoles(c *gin.Context) {
 			c.JSON(http.StatusBadRequest, dto.ErrorResponse{Error: "one or more roles not found"})
 			return
 		}
+		logging.LogHandlerError(c, "assign roles failed", err, "user_id", userID, "role_ids", req.RoleIDs)
 		c.JSON(http.StatusInternalServerError, dto.ErrorResponse{Error: "failed to assign roles"})
 		return
 	}
@@ -187,6 +194,7 @@ func (h *AdminHandler) AssignRoles(c *gin.Context) {
 func (h *AdminHandler) ListRoles(c *gin.Context) {
 	roles, err := h.adminService.ListRoles(c.Request.Context())
 	if err != nil {
+		logging.LogHandlerError(c, "list roles failed", err)
 		c.JSON(http.StatusInternalServerError, dto.ErrorResponse{Error: "failed to list roles"})
 		return
 	}
@@ -196,6 +204,7 @@ func (h *AdminHandler) ListRoles(c *gin.Context) {
 func (h *AdminHandler) ListPermissions(c *gin.Context) {
 	perms, err := h.adminService.ListPermissions(c.Request.Context())
 	if err != nil {
+		logging.LogHandlerError(c, "list permissions failed", err)
 		c.JSON(http.StatusInternalServerError, dto.ErrorResponse{Error: "failed to list permissions"})
 		return
 	}
